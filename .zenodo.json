@@ -1,0 +1,25 @@
+{
+  "title": "Semicircular systems with prescribed quantum symmetries",
+  "description": "We construct three self-adjoint variables such that every orthonormal pair of real linear combinations is a free semicircular pair, yet the joint third moment detects orientation. More generally, we realize any prescribed orthogonal quantum symmetry group by nonfree generators of the semicircular algebra. We characterize the possible frame sizes and compute the maximum for all seven free easy orthogonal quantum groups. We obtain sharp bounds for the moments determined by matrix pencils and determine the least matrix size testing complete isometry in noncommutative Lp spaces. The release includes the 42-page preprint, LaTeX source and computational checks.",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Banica, Teodor",
+      "affiliation": "CY Cergy Paris Universit\u00e9",
+      "orcid": "0000-0003-4680-0364"
+    },
+    {
+      "name": "ChatGPT"
+    }
+  ],
+  "keywords": [
+    "free probability",
+    "semicircular systems",
+    "quantum symmetries",
+    "easy quantum groups",
+    "free cumulants",
+    "matrix pencils",
+    "noncommutative Lp spaces"
+  ]
+}
