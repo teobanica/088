@@ -1,67 +1,53 @@
 # Semicircular systems with prescribed quantum symmetries
 
-Computational checks for paper 088. The computations for Sections 6
-and 10 establish finite parts of the arguments. The other scripts provide
-examples and independent checks of the proofs.
+**Banica and ChatGPT** (December 2026)
 
-## Running the checks
+[Read the paper](088.pdf) (42 pages) or [download the LaTeX source](088.tex). Theorems A-F are on [pages 2-3](088.pdf#page=2).
 
-Use Python 3.10 or later with NumPy. From the extracted anc directory run
+## Can every plane look free?
 
-    python3 run.py
+Take 3 self-adjoint variables $x_1,x_2,x_3$. For every orthonormal pair $\xi,\eta$ in $\mathbb R^3$, suppose that $\xi\cdot x$ and $\eta\cdot x$ are free standard semicircular variables. Can we still have $E(x_1x_2x_3)\ne 0$?
 
-This runs the Python checks in the order used in results.txt. To include
-the degree-18 return-word computation, use a C++17 compiler and run
+Yes. For any sufficiently small nonzero real $\lambda$, we construct a triple satisfying
 
-    python3 run.py --full
+$$
+E((\xi\cdot x)(\eta\cdot x)(\zeta\cdot x))=\lambda i\det(\xi,\eta,\zeta).
+$$
 
-The full run uses a temporary executable and takes a few minutes on a
-typical laptop. The C++ computation can also be run separately.
+The determinant vanishes on every plane. In 3 dimensions it records the orientation, and the quantum symmetry group of the triple is exactly $SO_3$.
 
-    c++ -std=c++17 -O3 returns.cpp -o returns
-    ./returns 18
+There is a way to measure $\lambda$ with a single matrix pencil. Take the 3 Pauli matrices $A_j$ and put $Y=\sum_j A_j\otimes x_j$. With the normalized matrix trace, the third moment of $Y$ is $-6\lambda$. For a free semicircular triple it is zero. See [the construction on page 8](088.pdf#page=8) and [the calculation on page 37](088.pdf#page=37).
 
-Omitting 18 gives a quick check through degree 16. The full reference
-output for this program is in returns.txt. No network connection or
-external data is required after installation.
+## Which symmetries can we prescribe?
 
-## What the computations show
+For every compact quantum subgroup $G\subset O_N^+$ with $N\geq 2$, we construct nonfree generators of the semicircular algebra with quantum symmetry group exactly $G$. Every real unit linear combination is standard semicircular. For classical $G$ we can require every hyperplane to give a free semicircular family. This works even for the trivial group.
 
-- Section 2. volume.py checks the volume tensors, their contractions,
-  cyclic invariants in small dimensions and the fourth-dimensional example.
-- Section 3. encode.py checks the word argument for cyclic encoding on the
-  binary alphabet through r = 5, including the two boundary degrees for
-  r = 4, 5.
-- Sections 4-6. growth.py compares fixed-space dimensions with target
-  dimensions and checks the pairing formula and the finite star.
-- Section 6. eliminate.py constructs the relations up to degree 28. It
-  checks every word and its radius. For five vectors it verifies the
-  projected linear relation before applying the quartic identity, which
-  is checked separately in the free algebra.
-- Section 6. ranks.py computes rational ranks by integer column operations
-  for the small examples. returns.cpp proves independence at (N,k) =
-  (4,10) and (5,18) by erasing symmetry orbits. A fixed sequence of trials
-  proposes two-letter supports. Each successful test enumerates every
-  compatible return by noncrossing pairings and checks that no other
-  surviving word contributes. Failure to find a test would stop the run.
-  The empty final list proves independence, also in lower even degrees by
-  appending pairs. The first dependent degree for N = 5 remains between
-  20 and 28.
-- Sections 7-8. trees.py compares the three frame bounds using integer
-  recurrences. category.py checks the membership rule against bounded
-  partition generation. The generation cutoff at ten positions can
-  omit partitions of length ten. single.py and short_checks.py check
-  the cappings and the small-dimensional cases.
-- Section 9. thresholds.py checks the two-letter trace identities over
-  the integers by taking one letter diagonal. It independently verifies
-  two full-rank minors modulo 1009 in size 3. The lower bounds in the
-  manuscript also have proofs using polynomial identities.
-- Section 10. folds.py checks all required sets of marked positions for
-  m through 12, up to rotation. Cases settled by averaging are skipped.
-  At m = 11 the indicated marks obstruct this construction. They do
-  not decide the optimal translated size.
+## Guide to the paper
 
-The elimination, orbit, fold and polynomial certificates use exact
-arithmetic. The supplementary dense tensor and spectral examples include
-floating-point checks. The code incorporates computations supplied by
-Claude for the earlier draft.
+| Sections | Main questions and results |
+| --- | --- |
+| [1-2](088.pdf#page=4) | Free transport turns prescribed cumulants into generators. The volume tensor gives the example with symmetry $SO_N$. |
+| [3-4](088.pdf#page=10) | Which invariant tensors vanish on every frame of a given size? When do we need only one higher cumulant? |
+| [5](088.pdf#page=17) | We compute the largest frame size for all 7 free easy orthogonal quantum groups. |
+| [6-8](088.pdf#page=21) | Closed walks on trees give relations for group duals and the higher hyperoctahedral series. [Question 7.7](088.pdf#page=30) concerns the remaining intermediate levels. |
+| [9](088.pdf#page=33) | Scalar laws of self-adjoint pencils of size $n$ determine joint moments through degree $2n$. This bound is sharp exactly when $N\geq 2n+1$. |
+| [10](088.pdf#page=38) | For subspaces of noncommutative $L^p$, the least matrix size testing complete isometry is $[m/2]+1$ for $p=2m$. No finite size suffices for other positive exponents. |
+
+## Reproducing the calculations
+
+The [companion programs](anc/README.md) include 11 Python checks and a C++17 computation. From the repository root, use Python 3.10 or later with NumPy and run
+
+~~~sh
+python3 anc/run.py
+~~~
+
+Compare the output with [results.txt](anc/results.txt). To include the degree-18 computation, run the following command with a C++17 compiler available.
+
+~~~sh
+python3 anc/run.py --full
+~~~
+
+For 5 edge colors, the 2,321,105,525 returns of length 18 fall into 564,258 orbits. The computation eliminates them all in 7 passes. Compare [the output](anc/returns.txt) with [the table on page 24](088.pdf#page=24). The first degree of dependence for 5 vectors lies between 20 and 28.
+
+The [LaTeX source](088.tex) contains all the diagrams and compiles independently of the programs.
+
